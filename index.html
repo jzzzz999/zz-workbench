@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Z的工作台</title>
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/calendar.css" />
+  <link rel="stylesheet" href="styles/modules.css" />
+  <link rel="stylesheet" href="styles/finance.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ff6b6b'/><text x='50' y='70' font-size='60' font-weight='800' fill='white' text-anchor='middle' font-family='sans-serif'>Z</text></svg>" />
+  <!-- PWA / iOS 添加到主屏幕 -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#f2f3f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="apple-touch-icon" sizes="120x120" href="assets/icons/iphone-120.png" />
+  <link rel="apple-touch-icon" sizes="167x167" href="assets/icons/ipad-167.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Z的工作台" />
+  <meta name="application-name" content="Z的工作台" />
+</head>
+<body>
+  <div id="app">
+    <!-- 顶部导航 -->
+    <header class="topbar">
+      <div class="brand"><div class="logo">Z</div></div>
+      <nav class="nav" id="mainNav">
+        <button class="nav-item active" data-view="today">今天</button>
+        <button class="nav-item" data-view="calendar">日历 & 待办</button>
+        <button class="nav-item" data-view="gantt">项目</button>
+        <button class="nav-item" data-view="dash">每日 & 热点</button>
+        <button class="nav-item" data-view="books">读书笔记</button>
+        <button class="nav-item" data-view="finance">资产管理</button>
+      </nav>
+      <div class="actions">
+        <div class="search-box">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="globalSearch" placeholder="搜索事件、待办、项目、笔记、账单…" />
+          <span class="kbd">⌘K</span>
+        </div>
+        <button class="theme-toggle" id="themeToggle" title="切换主题">
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 左侧快捷栏 -->
+    <aside class="rail">
+      <button class="new-btn" id="newBtn" title="新建">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button class="rail-btn active" data-jump="today" title="今天">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12 12 3l9 9"/><path d="M5 10v10h14V10"/></svg>
+        <span class="lbl">今天</span>
+      </button>
+      <button class="rail-btn" data-jump="calendar" title="日历">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
+        <span class="lbl">日历</span>
+      </button>
+      <button class="rail-btn" data-jump="gantt" title="时间轴">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h10M3 12h16M3 18h7"/></svg>
+        <span class="lbl">时间轴</span>
+      </button>
+      <button class="rail-btn" data-jump="dash" title="每日">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span class="lbl">每日</span>
+      </button>
+      <button class="rail-btn" data-jump="books" title="读书">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span class="lbl">读书</span>
+      </button>
+      <button class="rail-btn" data-jump="finance" title="资产">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
+        <span class="lbl">资产</span>
+      </button>
+      <div class="spacer"></div>
+      <button class="rail-btn" id="todayOverview" title="今日概览">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <span class="lbl">概览</span>
+        <span class="badge hidden" id="dueBadge">0</span>
+      </button>
+    </aside>
+
+    <!-- 主区 -->
+    <main class="main">
+      <!-- 今天首页 -->
+      <section class="view active" id="view-today">
+        <div class="view-head">
+          <div><h1>今天</h1><div class="sub">概览今日重点与进度</div></div>
+        </div>
+        <div class="today-body"></div>
+      </section>
+
+      <!-- 日历视图 -->
+      <section class="view" id="view-calendar">
+        <div class="view-head">
+          <div>
+            <h1>日历</h1>
+            <div class="sub" id="calSubText">管理事件与提醒事项</div>
+          </div>
+          <div class="spacer"></div>
+          <label class="show-todo-toggle">
+            <span>日历显示待办</span>
+            <span class="toggle"><input type="checkbox" id="showTodoToggle" checked /><span class="track"></span><span class="thumb"></span></span>
+          </label>
+        </div>
+        <div class="cal-toolbar">
+          <button class="nav-btn" id="calPrev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button class="nav-btn" id="calNext"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></button>
+          <div class="cur-label" id="calLabel"></div>
+          <button class="btn btn-sm" id="calToday">今天</button>
+          <div class="spacer"></div>
+          <div class="segmented" id="calMode">
+            <button class="seg" data-mode="day">日</button>
+            <button class="seg" data-mode="week">周</button>
+            <button class="seg active" data-mode="month">月</button>
+            <button class="seg" data-mode="year">年</button>
+          </div>
+          <div class="zoom-slider hidden" id="zoomWrap">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M8 11h6"/></svg>
+            <input type="range" id="calZoom" min="0" max="2" step="1" value="2" />
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
+          </div>
+        </div>
+        <div class="cal-wrap" id="calWrap"></div>
+      </section>
+
+      <!-- 甘特视图 -->
+      <section class="view" id="view-gantt">
+        <div class="view-head">
+          <div><h1>项目</h1><div class="sub">追踪自媒体各项目板块进度</div></div>
+          <div class="spacer"></div>
+          <div class="segmented" id="ganttViewSeg">
+            <button class="seg active" data-v="timeline">时间轴</button>
+            <button class="seg" data-v="cards">项目卡片</button>
+          </div>
+        </div>
+        <div class="gantt-wrap">
+          <div class="gantt-toolbar" id="ganttTlTools">
+            <button class="nav-btn" id="ganttPrev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button class="nav-btn" id="ganttNext"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></button>
+            <div class="cur-range" id="ganttRange"></div>
+            <button class="btn btn-sm" id="ganttToday">回到今日</button>
+            <div class="spacer"></div>
+            <label class="deadline-hint">Deadline 警示阈值 <input type="number" id="dlThreshold" value="3" min="1" max="30" /> 天</label>
+            <button class="btn btn-sm btn-primary" id="newProjectBtn">新建项目</button>
+          </div>
+          <div class="gantt-body" id="ganttBody">
+            <div class="gantt-left" id="ganttLeft"></div>
+            <div class="gantt-right" id="ganttRight"></div>
+          </div>
+          <div class="gantt-body hidden" id="ganttWrap" style="overflow:auto;padding:var(--sp-4)"></div>
+        </div>
+      </section>
+
+      <!-- 每日 & 热点 -->
+      <section class="view" id="view-dash">
+        <div class="view-head">
+          <div><h1>每日工作台</h1><div class="sub">日常任务 · 抖音热点 · 内容复盘</div></div>
+        </div>
+        <div class="dash-grid">
+          <div class="panel" id="dailyPanel"></div>
+          <div class="panel" id="hotPanel"></div>
+          <div class="panel" id="reviewPanel"></div>
+        </div>
+      </section>
+
+      <!-- 读书笔记 -->
+      <section class="view" id="view-books">
+        <div class="books-head">
+          <div><h1 style="font-size:var(--fs-2xl);font-weight:700;letter-spacing:-0.02em">读书笔记</h1><div class="sub" style="color:var(--text-3);font-size:var(--fs-sm)">三段式笔记 · 阅读数据统计</div></div>
+          <button class="btn btn-primary" id="newBookBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>添加书籍
+          </button>
+        </div>
+        <div class="stats-row" id="readStats"></div>
+        <div class="shelf-section">
+          <h3>书架</h3>
+          <div class="segmented" id="bookFilter">
+            <button class="seg active" data-f="all">全部</button>
+            <button class="seg" data-f="want">想读</button>
+            <button class="seg" data-f="reading">在读</button>
+            <button class="seg" data-f="done">已读完</button>
+          </div>
+        </div>
+        <div class="shelf" id="shelf"></div>
+        <div class="shelf-section" style="margin-top:var(--sp-6)">
+          <h3>阅读热力日历</h3>
+          <div class="heat-legend">少 <span class="heat-cell"></span><span class="heat-cell l1"></span><span class="heat-cell l2"></span><span class="heat-cell l3"></span><span class="heat-cell l4"></span> 多</div>
+        </div>
+        <div class="heat-cal" id="heatCal"></div>
+      </section>
+
+      <!-- 资产管理 -->
+      <section class="view" id="view-finance">
+        <div class="view-head">
+          <div><h1>资产管理</h1><div class="sub">记账 · 账户 · 存钱目标</div></div>
+          <div class="spacer"></div>
+          <div class="segmented" id="finTab">
+            <button class="seg active" data-tab="overview">资产总览</button>
+            <button class="seg" data-tab="bills">账单记录</button>
+            <button class="seg" data-tab="savings">存钱计划</button>
+          </div>
+        </div>
+        <div id="finContent"></div>
+      </section>
+    </main>
+
+    <!-- 详情抽屉 -->
+    <aside class="drawer" id="drawer">
+      <div class="drawer-head">
+        <h3 id="drawerTitle">详情</h3>
+        <button class="btn-icon" id="drawerClose"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+      <div class="drawer-foot" id="drawerFoot"></div>
+    </aside>
+
+    <!-- 弹窗容器 -->
+    <div class="modal-mask" id="modalMask">
+      <div class="modal" id="modal"></div>
+    </div>
+
+    <!-- 搜索结果 -->
+    <div class="search-pop hidden" id="searchPop"></div>
+
+    <!-- Toast -->
+    <div id="toast-wrap"></div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/gantt.js"></script>
+  <script src="js/dash.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/finance.js"></script>
+  <script src="js/today.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

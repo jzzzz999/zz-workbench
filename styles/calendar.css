@@ -1,0 +1,108 @@
+/* ============================================================
+   模块1：日历 + 待办一体化
+   ============================================================ */
+
+.cal-toolbar {
+  display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-4);
+  flex-wrap: wrap;
+}
+.cal-toolbar .nav-btn {
+  width: 32px; height: 32px; border-radius: var(--r-pill);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-2); transition: background var(--dur-fast);
+}
+.cal-toolbar .nav-btn:hover { background: var(--bg-hover); }
+.cal-toolbar .cur-label { font-size: var(--fs-lg); font-weight: 600; min-width: 160px; text-align: center; letter-spacing: -0.01em; }
+.cal-toolbar .spacer { flex: 1; }
+.cal-toolbar .zoom-slider { display: flex; align-items: center; gap: 8px; font-size: var(--fs-xs); color: var(--text-3); }
+.cal-toolbar .zoom-slider input[type=range] { width: 100px; accent-color: var(--accent); }
+.cal-toolbar .show-todo-toggle { display: flex; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--text-3); }
+
+/* 日历容器 */
+.cal-wrap { background: var(--surface); border-radius: var(--r-xl); border: 1px solid var(--border); overflow: hidden; height: calc(100vh - 200px); min-height: 480px; display: flex; flex-direction: column; }
+
+/* ---- 月视图 ---- */
+.month-grid { flex: 1; display: flex; flex-direction: column; }
+.weekdays { display: grid; grid-template-columns: repeat(7, 1fr); border-bottom: 1px solid var(--border); }
+.weekdays .wd { padding: 10px 8px; font-size: var(--fs-xs); font-weight: 600; color: var(--text-3); text-transform: uppercase; text-align: left; }
+.weekdays .wd.weekend { color: var(--text-muted); }
+.month-cells { flex: 1; display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: 1fr; }
+.mcell {
+  border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 6px 8px; min-height: 0; overflow: hidden; position: relative; cursor: pointer;
+  transition: background var(--dur-fast);
+}
+.mcell:nth-child(7n) { border-right: none; }
+.mcell:hover { background: var(--bg-hover); }
+.mcell.other-month { background: var(--surface-2); }
+.mcell.other-month .date-num { color: var(--text-muted); }
+.mcell .date-num { font-size: var(--fs-sm); font-weight: 500; color: var(--text-2); width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--r-pill); }
+.mcell.today .date-num { background: var(--danger); color: #fff; font-weight: 700; }
+.mcell .events { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
+
+/* 缩放级别：小 - 只显示圆点 */
+.mcell.zoom-dot .events { flex-direction: row; flex-wrap: wrap; gap: 3px; padding-top: 2px; }
+.mcell.zoom-dot .dot-ev { width: 6px; height: 6px; border-radius: var(--r-pill); }
+
+/* 缩放级别：中 - 简易事件条 */
+.mcell.zoom-bar .ev-bar { font-size: 9px; padding: 1px 5px; border-radius: 4px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.5; font-weight: 500; }
+.mcell.zoom-bar .ev-bar.todo { background: transparent !important; color: var(--text-3); border: 1px dashed var(--text-muted); }
+
+/* 缩放级别：大 - 完整 */
+.mcell.zoom-full .ev-bar { font-size: 10px; padding: 2px 6px; border-radius: 5px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.5; font-weight: 500; display: flex; align-items: center; gap: 3px; }
+.mcell.zoom-full .ev-bar .time { font-size: 8px; opacity: 0.9; font-weight: 400; }
+.mcell.zoom-full .ev-bar.todo { background: transparent !important; color: var(--text-2); border: 1px dashed var(--text-muted); }
+.mcell.zoom-full .ev-bar.todo .chk { width: 10px; height: 10px; border-radius: var(--r-pill); border: 1.5px solid var(--text-muted); flex-shrink: 0; }
+.mcell.zoom-full .ev-bar.todo.done .chk { background: var(--success); border-color: var(--success); }
+.mcell.zoom-full .ev-bar.todo.done { opacity: 0.5; text-decoration: line-through; }
+.mcell .more { font-size: 9px; color: var(--text-muted); padding: 0 4px; }
+
+/* ---- 周视图 ---- */
+.week-grid { flex: 1; display: grid; grid-template-columns: 60px repeat(7, 1fr); grid-template-rows: 40px 1fr; }
+.week-grid .corner { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.week-grid .dhead { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 6px; text-align: center; }
+.week-grid .dhead .wkd { font-size: var(--fs-xs); color: var(--text-3); font-weight: 600; text-transform: uppercase; }
+.week-grid .dhead .dn { font-size: var(--fs-lg); font-weight: 600; width: 32px; height: 32px; margin: 2px auto 0; display: flex; align-items: center; justify-content: center; border-radius: var(--r-pill); }
+.week-grid .dhead.today .dn { background: var(--danger); color: #fff; }
+.week-grid .time-col { border-right: 1px solid var(--border); position: relative; }
+.week-grid .time-col .slot { height: 48px; border-bottom: 1px solid var(--border); padding: 2px 6px; font-size: 9px; color: var(--text-muted); text-align: right; }
+.week-grid .day-col { border-right: 1px solid var(--border); position: relative; }
+.week-grid .day-col .slot { height: 48px; border-bottom: 1px solid var(--border); }
+.week-grid .day-col.today { background: var(--bg-today); }
+.week-grid .ev-block {
+  position: absolute; left: 3px; right: 3px;
+  border-radius: 6px; padding: 3px 6px; font-size: 10px; color: #fff;
+  overflow: hidden; cursor: pointer; box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-fast); z-index: 2; font-weight: 500;
+}
+.week-grid .ev-block:hover { transform: scale(1.02); z-index: 3; }
+.week-grid .ev-block.todo { background: var(--surface-2) !important; color: var(--text-2); border: 1px dashed var(--text-muted); box-shadow: none; }
+.week-grid .ev-block.all-day { background: var(--surface-3); color: var(--text-2); border-left: 3px solid; }
+
+/* ---- 日视图 ---- */
+.day-grid { flex: 1; display: grid; grid-template-columns: 60px 1fr; grid-template-rows: 40px 1fr; }
+.day-grid .corner { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.day-grid .dhead { border-bottom: 1px solid var(--border); padding: 6px 16px; }
+.day-grid .time-col { border-right: 1px solid var(--border); }
+.day-grid .time-col .slot { height: 56px; border-bottom: 1px solid var(--border); padding: 2px 6px; font-size: 10px; color: var(--text-muted); text-align: right; }
+.day-grid .day-col { position: relative; }
+.day-grid .day-col .slot { height: 56px; border-bottom: 1px solid var(--border); }
+.day-grid .day-col.today { background: var(--bg-today); }
+.day-grid .ev-block { position: absolute; left: 6px; right: 6px; border-radius: 8px; padding: 6px 10px; font-size: var(--fs-sm); color: #fff; overflow: hidden; cursor: pointer; box-shadow: var(--shadow-sm); z-index: 2; }
+.day-grid .ev-block .title { font-weight: 600; }
+.day-grid .ev-block .time { font-size: var(--fs-xs); opacity: 0.85; }
+
+/* ---- 年视图 ---- */
+.year-grid { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); gap: var(--sp-3); padding: var(--sp-3); overflow-y: auto; }
+.year-month { border-radius: var(--r-md); padding: 8px; cursor: pointer; transition: background var(--dur-fast); }
+.year-month:hover { background: var(--bg-hover); }
+.year-month .ym-head { font-size: var(--fs-sm); font-weight: 600; text-align: center; margin-bottom: 4px; color: var(--text-2); }
+.year-month .ym-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; }
+.year-month .ym-cell { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 8px; color: var(--text-3); border-radius: 3px; position: relative; }
+.year-month .ym-cell.today { background: var(--danger); color: #fff; font-weight: 700; }
+.year-month .ym-cell.has-ev::after { content: ''; position: absolute; bottom: 1px; width: 3px; height: 3px; border-radius: var(--r-pill); background: var(--accent); }
+.year-month .ym-cell.other { color: var(--text-muted); opacity: 0.4; }
+
+/* 拖拽中 */
+.dragging { opacity: 0.5; }
+.drag-over { background: var(--accent-soft) !important; outline: 2px dashed var(--accent); outline-offset: -2px; }

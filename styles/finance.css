@@ -1,0 +1,107 @@
+/* ============================================================
+   模块5：资产管理 · 苹果钱包/备忘录风格
+   ============================================================ */
+
+/* 顶部汇总卡 */
+.fin-summary {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-3);
+  margin-bottom: var(--sp-5);
+}
+@media (max-width: 860px) { .fin-summary { grid-template-columns: 1fr; } }
+.sum-card {
+  border-radius: var(--r-xl); padding: var(--sp-5);
+  border: 1px solid var(--border); position: relative; overflow: hidden;
+}
+.sum-card .sc-label { font-size: var(--fs-xs); color: var(--text-3); font-weight: 500; letter-spacing: 0.02em; }
+.sum-card .sc-num { font-size: var(--fs-3xl); font-weight: 700; letter-spacing: -0.03em; margin-top: 6px; line-height: 1.1; }
+.sum-card .sc-num .yuan { font-size: var(--fs-md); font-weight: 500; color: var(--text-3); margin-right: 2px; }
+.sum-card .sc-sub { font-size: var(--fs-xs); color: var(--text-muted); margin-top: 6px; }
+.sum-card.assets { background: linear-gradient(135deg, rgba(0,122,255,0.10), rgba(0,122,255,0.02)); }
+.sum-card.liab { background: linear-gradient(135deg, rgba(255,59,48,0.10), rgba(255,59,48,0.02)); }
+.sum-card.net { background: linear-gradient(135deg, rgba(52,199,89,0.12), rgba(52,199,89,0.02)); }
+.sum-card .sc-ic {
+  position: absolute; right: 16px; top: 16px; width: 32px; height: 32px;
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+}
+.sum-card .sc-ic svg { width: 18px; height: 18px; }
+
+/* 板块标题 */
+.fin-section-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: var(--sp-5) 0 var(--sp-3);
+}
+.fin-section-head h3 { font-size: var(--fs-lg); font-weight: 600; }
+
+/* 账户分类标签 */
+.acct-groups { display: flex; flex-direction: column; gap: var(--sp-5); }
+.acct-group h4 { font-size: var(--fs-sm); font-weight: 600; color: var(--text-3); margin-bottom: var(--sp-3); display: flex; align-items: center; gap: 6px; }
+.acct-group h4 .gsum { margin-left: auto; font-size: var(--fs-xs); color: var(--text-muted); font-weight: 500; }
+.acct-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--sp-3); }
+.acct-card {
+  border-radius: var(--r-lg); padding: var(--sp-4);
+  border: 1px solid var(--border); background: var(--surface);
+  cursor: pointer; transition: all var(--dur-fast) var(--ease);
+  display: flex; flex-direction: column; gap: 10px; position: relative;
+}
+.acct-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.acct-card .ac-top { display: flex; align-items: center; gap: 10px; }
+.acct-card .ac-ic { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0; }
+.acct-card .ac-ic svg { width: 18px; height: 18px; }
+.acct-card .ac-name { font-size: var(--fs-sm); font-weight: 600; flex: 1; min-width: 0; }
+.acct-card .ac-bal { font-size: var(--fs-xl); font-weight: 700; letter-spacing: -0.02em; }
+.acct-card .ac-bal.neg { color: var(--danger); }
+.acct-card .ac-meta { font-size: var(--fs-xs); color: var(--text-muted); display: flex; justify-content: space-between; }
+.acct-card.exclude { opacity: 0.7; border-style: dashed; }
+
+/* 账单列表 */
+.bill-toolbar { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-4); flex-wrap: wrap; }
+.bill-toolbar .select, .bill-toolbar .input { width: auto; min-width: 110px; padding: 7px 12px; }
+.bill-list { display: flex; flex-direction: column; gap: 2px; }
+.bill-row {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+  background: var(--surface); border-radius: var(--r-md); cursor: pointer;
+  transition: background var(--dur-fast); border: 1px solid transparent;
+}
+.bill-row:hover { background: var(--bg-hover); }
+.bill-row .br-ic { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.bill-row .br-ic svg { width: 16px; height: 16px; }
+.bill-row .br-info { flex: 1; min-width: 0; }
+.bill-row .br-cat { font-size: var(--fs-sm); font-weight: 500; }
+.bill-row .br-note { font-size: var(--fs-xs); color: var(--text-3); }
+.bill-row .br-amt { font-size: var(--fs-md); font-weight: 700; }
+.bill-row .br-amt.in { color: var(--success); }
+.bill-row .br-amt.ex { color: var(--text); }
+.bill-row .br-amt.tf { color: var(--accent); }
+.bill-row .br-date { font-size: var(--fs-xs); color: var(--text-muted); text-align: right; }
+.bill-day-group { font-size: var(--fs-xs); color: var(--text-muted); font-weight: 600; padding: 14px 14px 6px; }
+
+/* 存钱计划 */
+.savings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--sp-4); }
+.plan-card {
+  border-radius: var(--r-xl); padding: var(--sp-5);
+  border: 1px solid var(--border); background: var(--surface);
+  display: flex; flex-direction: column; gap: 12px; transition: all var(--dur-fast);
+}
+.plan-card:hover { box-shadow: var(--shadow-md); }
+.plan-card.done { background: linear-gradient(135deg, rgba(52,199,89,0.08), var(--surface)); border-color: rgba(52,199,89,0.3); }
+.plan-card .pc-head { display: flex; align-items: center; gap: 10px; }
+.plan-card .pc-ic { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0; background: var(--accent); }
+.plan-card.done .pc-ic { background: var(--success); }
+.plan-card .pc-ic svg { width: 20px; height: 20px; }
+.plan-card .pc-title { font-size: var(--fs-md); font-weight: 600; flex: 1; }
+.plan-card .pc-tag { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent); }
+.plan-card.done .pc-tag { background: rgba(52,199,89,0.16); color: var(--success); }
+.plan-card .pc-amounts { display: flex; align-items: baseline; justify-content: space-between; }
+.plan-card .pc-saved { font-size: var(--fs-2xl); font-weight: 700; letter-spacing: -0.02em; }
+.plan-card .pc-target { font-size: var(--fs-sm); color: var(--text-3); }
+.plan-card .pc-target .pct { font-weight: 600; color: var(--text-2); }
+.plan-bar { height: 10px; background: var(--surface-3); border-radius: var(--r-pill); overflow: hidden; }
+.plan-bar .fill { height: 100%; background: var(--accent); border-radius: var(--r-pill); transition: width var(--dur-slow) var(--ease); }
+.plan-card.done .plan-bar .fill { background: var(--success); }
+.plan-card .pc-foot { display: flex; align-items: center; justify-content: space-between; font-size: var(--fs-xs); color: var(--text-muted); }
+.plan-card .pc-actions { display: flex; gap: 8px; margin-top: 4px; }
+.plan-card .pc-actions .btn { flex: 1; }
+.plan-card.archived { opacity: 0.55; }
+
+/* 新建按钮区 */
+.fin-fab-row { display: flex; gap: var(--sp-3); margin-bottom: var(--sp-4); flex-wrap: wrap; }
